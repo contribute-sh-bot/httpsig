@@ -1,0 +1,958 @@
+{
+  "rfc": "RFC 9421",
+  "title": "HTTP Message Signatures — Cryptographically Verified Conformance \u0026 Security Vectors",
+  "keys": [
+    {
+      "keyid": "test-shared-secret",
+      "alg": "hmac-sha256",
+      "kind": "hmac",
+      "secret_b64": "Y29udHJpYnV0ZS1zaC1yZmM5NDIxLXRlc3Qtc2hhcmVkLXNlY3JldC1rZXktbWF0ZXJpYWwtNjRieXRlcyEhIQ=="
+    },
+    {
+      "keyid": "test-key-ed25519",
+      "alg": "ed25519",
+      "kind": "ed25519",
+      "private_key_pem": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIL8zq/qEYPx1Yg8KkK5yuK8dqCANZmKdJyZR3H1cFQ/n\n-----END PRIVATE KEY-----\n",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAjkzu9NLfhNHNNA226cvuyaNnuupKc/8lNBdNl1gab4c=\n-----END PUBLIC KEY-----\n"
+    },
+    {
+      "keyid": "test-key-ecc-p256",
+      "alg": "ecdsa-p256-sha256",
+      "kind": "ecdsa-p256",
+      "private_key_pem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg86B+HRDMWWMpn4j/\nyixFEFxsByqU8kjRaLGn7B7xqXShRANCAAS6m8xgt6krCsZbfHps7LEzmlkIGDc6\n/+BHrbixDQFS8zGC+s7y1MkZJnbWYT/wQWXOlkccR6tJOPRhneRPghM0\n-----END PRIVATE KEY-----\n",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEupvMYLepKwrGW3x6bOyxM5pZCBg3\nOv/gR624sQ0BUvMxgvrO8tTJGSZ21mE/8EFlzpZHHEerSTj0YZ3kT4ITNA==\n-----END PUBLIC KEY-----\n"
+    },
+    {
+      "keyid": "test-key-ecc-p384",
+      "alg": "ecdsa-p384-sha384",
+      "kind": "ecdsa-p384",
+      "private_key_pem": "-----BEGIN PRIVATE KEY-----\nMIG2AgEAMBAGByqGSM49AgEGBSuBBAAiBIGeMIGbAgEBBDC2OksyKQmS8nOcT4fM\nCRLlq1p96B6ZU+fqzzb7lBb48n2RI4f+qkh42nfmpjnInpOhZANiAAQrA9zIYDBk\nNarV/CQ6sCAOArD6VcHD6JfFC9wYdOAiHxA8daFvBuzBeP8Q7yxYHzVcL9rufEl0\nF4r9B+UGdiaU/U8ZkhTNft/EQU7t384W96X9V3GS315o01r42SAYAEc=\n-----END PRIVATE KEY-----\n",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEKwPcyGAwZDWq1fwkOrAgDgKw+lXBw+iX\nxQvcGHTgIh8QPHWhbwbswXj/EO8sWB81XC/a7nxJdBeK/QflBnYmlP1PGZIUzX7f\nxEFO7d/OFvel/Vdxkt9eaNNa+NkgGABH\n-----END PUBLIC KEY-----\n"
+    },
+    {
+      "keyid": "test-key-rsa-pss",
+      "alg": "rsa-pss-sha512",
+      "kind": "rsa",
+      "private_key_pem": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDDmhalkpiII1aA\nAUV50Za7fw/nmup1TM19Jq+mTHKxqlkF2vP2A0etatd+h5CYjZzyYGs222HRH50O\nGVcMvegrxa1kxHQ3+RyT+lPv/3Zzys+w8AtjkQSHlhoLFqLDzV1W0VJPCvwsKjKX\n55KnzPX9o0pMGdjhrW0I+fbsSzGyWHJR0/DfZ0CuI0xV9p6/kGSQAFG+TAhWtL1y\nGrIyqDFuFwA4KndQapraH3aqnEjyGVLEXFVf2iihBoXtG+lSg//MZE2Y5XZMIxPv\nbGLvubt2T+60hIGbKptjR8EZFA15S6lTCyTQPRMqpK5fgL0Tj14UQPf4j+b26oJb\nEECUFiNpAgMBAAECggEAAa6mEr7u+tP0Tv38VyU7zf/fDWEauyrLS6EVC7X+IzHk\n0z2Q/ktI3FxAPTOBvNDN5/pEG2MJsRdvFA2YvOS/wadIeKSe9HTygqw5gXJUTcQr\nIOdVd5uUtcI1noepI/bSjWGxi/VZIJdxg79mNGQbgNJt7R31Qdk3FQNhmTvqDbxc\nJUaN5PsSeLauEYfevgmXLMHdv//lW32Gg4sOvPSUiII9Phiak4fZl+7+CUnS4R0z\nEfYg4kzdolWGPTPCY1mErWWIJjKzo81GNofmwQUYl0Gb+4s6VBrCnslB48tijHlh\nwPGFbEI8TVcjOox9/vkkryJ++EctIBSKrKIZDluIJwKBgQDZMkII71R+HKNlZcWS\nFvRBGY234SPvoqplr2lSIjOp8955dx/lc4B/UbxCNu9dgerLPraSGXmZ2/kpYio7\nSNnaWC3Z5eSTMX6mSRuQJGnE42SL2xLTqZNvAEvMV4DeH6fXwhYVk3a4YjpLFuVL\neqMklO79Ph3gDAzOm1GJl1oVkwKBgQDmjC7zRtripB0IIpb/lulgZOHFDu5IIKle\nvTXIKP0UsSVGg8OqzDvKkn4EIljc12J7PwkqaOdc0smrD6kt72yiykdXpYk/9ItC\nVQnTBtmQhccrRu5LCQ/6by6UXgqx0FZ01pTvyS+Irsfn2r4rXTVauWQCR55uREwM\nBpy3LI1AkwKBgD9E/62AollWWFbKTcJfw2lPW1QsVn6RIRgcAA83/VrNuoohpH3/\npnfwRGn5fML9fHsWWrK2jxC93pgqi2jXsPaE515pNKuYKG+iLlBP+yuqnfiLqbFU\n3ajhKjNtbhHGoOseE7bXTScrHhYPpl3VbL7UT8YfmS5R9E0fO6JcH5bXAoGBAJAv\nXfGh/6S81LdQwrTokd5KWXSfqOCNJL/uf6NGFzmIrHJUV9wKzN4dDhjRzleXkKzZ\nuIbAgunnnl6QddMXqQ6KiWHEUnkgHLQIcRN8djbPo8dqHf/plAeg3zXFNtUMIfYC\nebUZUtQd00Iq6MJAEe1Cgsx2NBxsNE9VF0/r2g9nAoGABs7ZofM/VPAITbj+SnGI\nTxcGu9bpJwIZWsYB6JYL3sZVv+ExpQo8WEBhQD6m7J0nlsN2b+f4bF785XTH69tL\nDUMoHSc8pPgpUjg7uEQEkOXIUEzrpMYaydsqu8jOlo+KWNtDA1Jm4cVMFEYZiEEW\nG2751+VvYDl6p+8l9zP2ab4=\n-----END PRIVATE KEY-----\n",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw5oWpZKYiCNWgAFFedGW\nu38P55rqdUzNfSavpkxysapZBdrz9gNHrWrXfoeQmI2c8mBrNtth0R+dDhlXDL3o\nK8WtZMR0N/kck/pT7/92c8rPsPALY5EEh5YaCxaiw81dVtFSTwr8LCoyl+eSp8z1\n/aNKTBnY4a1tCPn27EsxslhyUdPw32dAriNMVfaev5BkkABRvkwIVrS9chqyMqgx\nbhcAOCp3UGqa2h92qpxI8hlSxFxVX9oooQaF7RvpUoP/zGRNmOV2TCMT72xi77m7\ndk/utISBmyqbY0fBGRQNeUupUwsk0D0TKqSuX4C9E49eFED3+I/m9uqCWxBAlBYj\naQIDAQAB\n-----END PUBLIC KEY-----\n"
+    },
+    {
+      "keyid": "test-key-rsa-v15",
+      "alg": "rsa-v1_5-sha256",
+      "kind": "rsa",
+      "private_key_pem": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDDmhalkpiII1aA\nAUV50Za7fw/nmup1TM19Jq+mTHKxqlkF2vP2A0etatd+h5CYjZzyYGs222HRH50O\nGVcMvegrxa1kxHQ3+RyT+lPv/3Zzys+w8AtjkQSHlhoLFqLDzV1W0VJPCvwsKjKX\n55KnzPX9o0pMGdjhrW0I+fbsSzGyWHJR0/DfZ0CuI0xV9p6/kGSQAFG+TAhWtL1y\nGrIyqDFuFwA4KndQapraH3aqnEjyGVLEXFVf2iihBoXtG+lSg//MZE2Y5XZMIxPv\nbGLvubt2T+60hIGbKptjR8EZFA15S6lTCyTQPRMqpK5fgL0Tj14UQPf4j+b26oJb\nEECUFiNpAgMBAAECggEAAa6mEr7u+tP0Tv38VyU7zf/fDWEauyrLS6EVC7X+IzHk\n0z2Q/ktI3FxAPTOBvNDN5/pEG2MJsRdvFA2YvOS/wadIeKSe9HTygqw5gXJUTcQr\nIOdVd5uUtcI1noepI/bSjWGxi/VZIJdxg79mNGQbgNJt7R31Qdk3FQNhmTvqDbxc\nJUaN5PsSeLauEYfevgmXLMHdv//lW32Gg4sOvPSUiII9Phiak4fZl+7+CUnS4R0z\nEfYg4kzdolWGPTPCY1mErWWIJjKzo81GNofmwQUYl0Gb+4s6VBrCnslB48tijHlh\nwPGFbEI8TVcjOox9/vkkryJ++EctIBSKrKIZDluIJwKBgQDZMkII71R+HKNlZcWS\nFvRBGY234SPvoqplr2lSIjOp8955dx/lc4B/UbxCNu9dgerLPraSGXmZ2/kpYio7\nSNnaWC3Z5eSTMX6mSRuQJGnE42SL2xLTqZNvAEvMV4DeH6fXwhYVk3a4YjpLFuVL\neqMklO79Ph3gDAzOm1GJl1oVkwKBgQDmjC7zRtripB0IIpb/lulgZOHFDu5IIKle\nvTXIKP0UsSVGg8OqzDvKkn4EIljc12J7PwkqaOdc0smrD6kt72yiykdXpYk/9ItC\nVQnTBtmQhccrRu5LCQ/6by6UXgqx0FZ01pTvyS+Irsfn2r4rXTVauWQCR55uREwM\nBpy3LI1AkwKBgD9E/62AollWWFbKTcJfw2lPW1QsVn6RIRgcAA83/VrNuoohpH3/\npnfwRGn5fML9fHsWWrK2jxC93pgqi2jXsPaE515pNKuYKG+iLlBP+yuqnfiLqbFU\n3ajhKjNtbhHGoOseE7bXTScrHhYPpl3VbL7UT8YfmS5R9E0fO6JcH5bXAoGBAJAv\nXfGh/6S81LdQwrTokd5KWXSfqOCNJL/uf6NGFzmIrHJUV9wKzN4dDhjRzleXkKzZ\nuIbAgunnnl6QddMXqQ6KiWHEUnkgHLQIcRN8djbPo8dqHf/plAeg3zXFNtUMIfYC\nebUZUtQd00Iq6MJAEe1Cgsx2NBxsNE9VF0/r2g9nAoGABs7ZofM/VPAITbj+SnGI\nTxcGu9bpJwIZWsYB6JYL3sZVv+ExpQo8WEBhQD6m7J0nlsN2b+f4bF785XTH69tL\nDUMoHSc8pPgpUjg7uEQEkOXIUEzrpMYaydsqu8jOlo+KWNtDA1Jm4cVMFEYZiEEW\nG2751+VvYDl6p+8l9zP2ab4=\n-----END PRIVATE KEY-----\n",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw5oWpZKYiCNWgAFFedGW\nu38P55rqdUzNfSavpkxysapZBdrz9gNHrWrXfoeQmI2c8mBrNtth0R+dDhlXDL3o\nK8WtZMR0N/kck/pT7/92c8rPsPALY5EEh5YaCxaiw81dVtFSTwr8LCoyl+eSp8z1\n/aNKTBnY4a1tCPn27EsxslhyUdPw32dAriNMVfaev5BkkABRvkwIVrS9chqyMqgx\nbhcAOCp3UGqa2h92qpxI8hlSxFxVX9oooQaF7RvpUoP/zGRNmOV2TCMT72xi77m7\ndk/utISBmyqbY0fBGRQNeUupUwsk0D0TKqSuX4C9E49eFED3+I/m9uqCWxBAlBYj\naQIDAQAB\n-----END PUBLIC KEY-----\n"
+    }
+  ],
+  "signature_base_vectors": [
+    {
+      "name": "minimal_request_with_content_digest",
+      "label": "sig1",
+      "message": {
+        "is_response": false,
+        "method": "POST",
+        "scheme": "https",
+        "authority": "example.com",
+        "path": "/foo",
+        "query": "param=Value\u0026Pet=dog",
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Length": [
+            "18"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:55 GMT"
+          ],
+          "Example-Dict": [
+            "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+          ],
+          "Example-Multi": [
+            "  foo ",
+            " bar  "
+          ],
+          "Host": [
+            "example.com"
+          ]
+        },
+        "trailers": {
+          "X-Checksum": [
+            "ok-9421"
+          ]
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig1=(\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;keyid=\"test-key-ed25519\"",
+      "expected_signature_base": "\"@method\": POST\n\"@authority\": example.com\n\"@path\": /foo\n\"content-digest\": sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;keyid=\"test-key-ed25519\"",
+      "must_fail": false
+    },
+    {
+      "name": "all_derived_request_components",
+      "label": "sig1",
+      "message": {
+        "is_response": false,
+        "method": "POST",
+        "scheme": "https",
+        "authority": "example.com",
+        "path": "/foo",
+        "query": "param=Value\u0026Pet=dog",
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Length": [
+            "18"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:55 GMT"
+          ],
+          "Example-Dict": [
+            "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+          ],
+          "Example-Multi": [
+            "  foo ",
+            " bar  "
+          ],
+          "Host": [
+            "example.com"
+          ]
+        },
+        "trailers": {
+          "X-Checksum": [
+            "ok-9421"
+          ]
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig1=(\"@method\" \"@target-uri\" \"@authority\" \"@scheme\" \"@request-target\" \"@path\" \"@query\" \"@query-param\";name=\"Pet\");created=1618884473;keyid=\"test-key-ed25519\"",
+      "expected_signature_base": "\"@method\": POST\n\"@target-uri\": https://example.com/foo?param=Value\u0026Pet=dog\n\"@authority\": example.com\n\"@scheme\": https\n\"@request-target\": /foo?param=Value\u0026Pet=dog\n\"@path\": /foo\n\"@query\": ?param=Value\u0026Pet=dog\n\"@query-param\";name=\"Pet\": dog\n\"@signature-params\": (\"@method\" \"@target-uri\" \"@authority\" \"@scheme\" \"@request-target\" \"@path\" \"@query\" \"@query-param\";name=\"Pet\");created=1618884473;keyid=\"test-key-ed25519\"",
+      "must_fail": false
+    },
+    {
+      "name": "flags_sf_key_bs_tr",
+      "label": "sig1",
+      "message": {
+        "is_response": false,
+        "method": "POST",
+        "scheme": "https",
+        "authority": "example.com",
+        "path": "/foo",
+        "query": "param=Value\u0026Pet=dog",
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Length": [
+            "18"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:55 GMT"
+          ],
+          "Example-Dict": [
+            "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+          ],
+          "Example-Multi": [
+            "  foo ",
+            " bar  "
+          ],
+          "Host": [
+            "example.com"
+          ]
+        },
+        "trailers": {
+          "X-Checksum": [
+            "ok-9421"
+          ]
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig1=(\"example-dict\";sf \"example-dict\";key=\"b\" \"example-multi\";bs \"x-checksum\";tr);created=1618884473;keyid=\"test-key-ed25519\"",
+      "expected_signature_base": "\"example-dict\";sf: a=1, b=2;x=1;y=2, c=(a b c)\n\"example-dict\";key=\"b\": 2;x=1;y=2\n\"example-multi\";bs: :Zm9v:, :YmFy:\n\"x-checksum\";tr: ok-9421\n\"@signature-params\": (\"example-dict\";sf \"example-dict\";key=\"b\" \"example-multi\";bs \"x-checksum\";tr);created=1618884473;keyid=\"test-key-ed25519\"",
+      "must_fail": false
+    },
+    {
+      "name": "response_with_status_req_and_trailer",
+      "label": "sig-resp",
+      "message": {
+        "is_response": true,
+        "status": 200,
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:56 GMT"
+          ]
+        },
+        "trailers": {
+          "X-Resp-Trailer": [
+            "verified"
+          ]
+        },
+        "request": {
+          "is_response": false,
+          "method": "POST",
+          "scheme": "https",
+          "authority": "example.com",
+          "path": "/foo",
+          "query": "param=Value\u0026Pet=dog",
+          "headers": {
+            "Content-Digest": [
+              "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+            ],
+            "Content-Length": [
+              "18"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Date": [
+              "Tue, 20 Apr 2021 02:07:55 GMT"
+            ],
+            "Example-Dict": [
+              "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+            ],
+            "Example-Multi": [
+              "  foo ",
+              " bar  "
+            ],
+            "Host": [
+              "example.com"
+            ]
+          },
+          "trailers": {
+            "X-Checksum": [
+              "ok-9421"
+            ]
+          },
+          "body": "{\"hello\": \"world\"}"
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig-resp=(\"@status\" \"@method\";req \"@authority\";req \"content-type\" \"x-resp-trailer\";tr);created=1618884474;keyid=\"test-key-ecc-p256\"",
+      "expected_signature_base": "\"@status\": 200\n\"@method\";req: POST\n\"@authority\";req: example.com\n\"content-type\": application/json\n\"x-resp-trailer\";tr: verified\n\"@signature-params\": (\"@status\" \"@method\";req \"@authority\";req \"content-type\" \"x-resp-trailer\";tr);created=1618884474;keyid=\"test-key-ecc-p256\"",
+      "must_fail": false
+    },
+    {
+      "name": "negative_status_on_request",
+      "label": "sig1",
+      "message": {
+        "is_response": false,
+        "method": "POST",
+        "scheme": "https",
+        "authority": "example.com",
+        "path": "/foo",
+        "query": "param=Value\u0026Pet=dog",
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Length": [
+            "18"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:55 GMT"
+          ],
+          "Example-Dict": [
+            "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+          ],
+          "Example-Multi": [
+            "  foo ",
+            " bar  "
+          ],
+          "Host": [
+            "example.com"
+          ]
+        },
+        "trailers": {
+          "X-Checksum": [
+            "ok-9421"
+          ]
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig1=(\"@status\");created=1618884473",
+      "expected_signature_base": "",
+      "must_fail": true,
+      "failure_reason": "@status is invalid on HTTP request"
+    },
+    {
+      "name": "negative_bs_and_sf_incompatible",
+      "label": "sig1",
+      "message": {
+        "is_response": false,
+        "method": "POST",
+        "scheme": "https",
+        "authority": "example.com",
+        "path": "/foo",
+        "query": "param=Value\u0026Pet=dog",
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Length": [
+            "18"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:55 GMT"
+          ],
+          "Example-Dict": [
+            "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+          ],
+          "Example-Multi": [
+            "  foo ",
+            " bar  "
+          ],
+          "Host": [
+            "example.com"
+          ]
+        },
+        "trailers": {
+          "X-Checksum": [
+            "ok-9421"
+          ]
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig1=(\"example-dict\";bs;sf);created=1618884473",
+      "expected_signature_base": "",
+      "must_fail": true,
+      "failure_reason": "bs and sf flags cannot be combined"
+    },
+    {
+      "name": "negative_cve_2026_73859_sf_string_param",
+      "label": "sig1",
+      "message": {
+        "is_response": false,
+        "method": "POST",
+        "scheme": "https",
+        "authority": "example.com",
+        "path": "/foo",
+        "query": "param=Value\u0026Pet=dog",
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Length": [
+            "18"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:55 GMT"
+          ],
+          "Example-Dict": [
+            "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+          ],
+          "Example-Multi": [
+            "  foo ",
+            " bar  "
+          ],
+          "Host": [
+            "example.com"
+          ]
+        },
+        "trailers": {
+          "X-Checksum": [
+            "ok-9421"
+          ]
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig1=(\"example-dict\";sf=\"yes\");created=1618884473",
+      "expected_signature_base": "",
+      "must_fail": true,
+      "failure_reason": "CVE-2026-73859: sf param must be boolean, not string"
+    }
+  ],
+  "signature_crypto_vectors": [
+    {
+      "name": "valid_hmac_sha256",
+      "label": "sig-hmac",
+      "alg": "hmac-sha256",
+      "keyid": "test-shared-secret",
+      "deterministic": true,
+      "encoding": "raw-32",
+      "message": {
+        "is_response": false,
+        "method": "POST",
+        "scheme": "https",
+        "authority": "example.com",
+        "path": "/foo",
+        "query": "param=Value\u0026Pet=dog",
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Length": [
+            "18"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:55 GMT"
+          ],
+          "Example-Dict": [
+            "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+          ],
+          "Example-Multi": [
+            "  foo ",
+            " bar  "
+          ],
+          "Host": [
+            "example.com"
+          ]
+        },
+        "trailers": {
+          "X-Checksum": [
+            "ok-9421"
+          ]
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig-hmac=(\"date\" \"@authority\" \"content-type\");created=1618884473;keyid=\"test-shared-secret\";alg=\"hmac-sha256\"",
+      "expected_signature_base": "\"date\": Tue, 20 Apr 2021 02:07:55 GMT\n\"@authority\": example.com\n\"content-type\": application/json\n\"@signature-params\": (\"date\" \"@authority\" \"content-type\");created=1618884473;keyid=\"test-shared-secret\";alg=\"hmac-sha256\"",
+      "signature_b64": "tqh8bCCevdFvAaaplT4w+ehquWRuV/y77ziRQVB2RNo=",
+      "signature_header": "sig-hmac=:tqh8bCCevdFvAaaplT4w+ehquWRuV/y77ziRQVB2RNo=:",
+      "now_unix": 1618884500,
+      "must_fail": false
+    },
+    {
+      "name": "valid_ed25519",
+      "label": "sig1",
+      "alg": "ed25519",
+      "keyid": "test-key-ed25519",
+      "deterministic": true,
+      "encoding": "raw-64",
+      "message": {
+        "is_response": false,
+        "method": "POST",
+        "scheme": "https",
+        "authority": "example.com",
+        "path": "/foo",
+        "query": "param=Value\u0026Pet=dog",
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Length": [
+            "18"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:55 GMT"
+          ],
+          "Example-Dict": [
+            "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+          ],
+          "Example-Multi": [
+            "  foo ",
+            " bar  "
+          ],
+          "Host": [
+            "example.com"
+          ]
+        },
+        "trailers": {
+          "X-Checksum": [
+            "ok-9421"
+          ]
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig1=(\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;keyid=\"test-key-ed25519\"",
+      "expected_signature_base": "\"@method\": POST\n\"@authority\": example.com\n\"@path\": /foo\n\"content-digest\": sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;keyid=\"test-key-ed25519\"",
+      "signature_b64": "f+rC0RmMarjSnkGFYLQqmnWtr8yK/0FdkOgMw4qsYTokfCWvAm2OoLXvIOoVdVCVzxmguXHLm56dXZYRqKCDBw==",
+      "signature_header": "sig1=:f+rC0RmMarjSnkGFYLQqmnWtr8yK/0FdkOgMw4qsYTokfCWvAm2OoLXvIOoVdVCVzxmguXHLm56dXZYRqKCDBw==:",
+      "now_unix": 1618884500,
+      "must_fail": false
+    },
+    {
+      "name": "valid_ecdsa_p256_sha256_p1363",
+      "label": "sig-p256",
+      "alg": "ecdsa-p256-sha256",
+      "keyid": "test-key-ecc-p256",
+      "deterministic": false,
+      "encoding": "ieee-p1363-64",
+      "message": {
+        "is_response": false,
+        "method": "POST",
+        "scheme": "https",
+        "authority": "example.com",
+        "path": "/foo",
+        "query": "param=Value\u0026Pet=dog",
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Length": [
+            "18"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:55 GMT"
+          ],
+          "Example-Dict": [
+            "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+          ],
+          "Example-Multi": [
+            "  foo ",
+            " bar  "
+          ],
+          "Host": [
+            "example.com"
+          ]
+        },
+        "trailers": {
+          "X-Checksum": [
+            "ok-9421"
+          ]
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig-p256=(\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;expires=1618888073;keyid=\"test-key-ecc-p256\";alg=\"ecdsa-p256-sha256\"",
+      "expected_signature_base": "\"@method\": POST\n\"@authority\": example.com\n\"@path\": /foo\n\"content-digest\": sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;expires=1618888073;keyid=\"test-key-ecc-p256\";alg=\"ecdsa-p256-sha256\"",
+      "signature_b64": "+lYt1wJ2msxA+4IH3gU4D8dgzhuqvwKFnRD+2PCDQIenQMckbbmcccsCz71SFAD8Z4OB/Sw+MhUKNv5meytLAA==",
+      "signature_header": "sig-p256=:+lYt1wJ2msxA+4IH3gU4D8dgzhuqvwKFnRD+2PCDQIenQMckbbmcccsCz71SFAD8Z4OB/Sw+MhUKNv5meytLAA==:",
+      "now_unix": 1618885000,
+      "must_fail": false
+    },
+    {
+      "name": "valid_ecdsa_p384_sha384_p1363",
+      "label": "sig-p384",
+      "alg": "ecdsa-p384-sha384",
+      "keyid": "test-key-ecc-p384",
+      "deterministic": false,
+      "encoding": "ieee-p1363-96",
+      "message": {
+        "is_response": false,
+        "method": "POST",
+        "scheme": "https",
+        "authority": "example.com",
+        "path": "/foo",
+        "query": "param=Value\u0026Pet=dog",
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Length": [
+            "18"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:55 GMT"
+          ],
+          "Example-Dict": [
+            "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+          ],
+          "Example-Multi": [
+            "  foo ",
+            " bar  "
+          ],
+          "Host": [
+            "example.com"
+          ]
+        },
+        "trailers": {
+          "X-Checksum": [
+            "ok-9421"
+          ]
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig-p384=(\"@method\" \"@authority\" \"@path\");created=1618884473;keyid=\"test-key-ecc-p384\";alg=\"ecdsa-p384-sha384\"",
+      "expected_signature_base": "\"@method\": POST\n\"@authority\": example.com\n\"@path\": /foo\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\");created=1618884473;keyid=\"test-key-ecc-p384\";alg=\"ecdsa-p384-sha384\"",
+      "signature_b64": "5Z6JU7H8IwKKIqn+6MmaEfW0MCGaDyOuIvITK8t+hlRjK7BTy7ZnPCO3yu/5P3vekVLA5XThEiVfU3pR5RwndiBI/jYauvdELa2ySQnaAn2GJadgz9+M+LqPRomI0Dxh",
+      "signature_header": "sig-p384=:5Z6JU7H8IwKKIqn+6MmaEfW0MCGaDyOuIvITK8t+hlRjK7BTy7ZnPCO3yu/5P3vekVLA5XThEiVfU3pR5RwndiBI/jYauvdELa2ySQnaAn2GJadgz9+M+LqPRomI0Dxh:",
+      "now_unix": 1618884500,
+      "must_fail": false
+    },
+    {
+      "name": "valid_rsa_pss_sha512",
+      "label": "sig-rsa-pss",
+      "alg": "rsa-pss-sha512",
+      "keyid": "test-key-rsa-pss",
+      "deterministic": false,
+      "encoding": "pss-salt-64",
+      "message": {
+        "is_response": false,
+        "method": "POST",
+        "scheme": "https",
+        "authority": "example.com",
+        "path": "/foo",
+        "query": "param=Value\u0026Pet=dog",
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Length": [
+            "18"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:55 GMT"
+          ],
+          "Example-Dict": [
+            "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+          ],
+          "Example-Multi": [
+            "  foo ",
+            " bar  "
+          ],
+          "Host": [
+            "example.com"
+          ]
+        },
+        "trailers": {
+          "X-Checksum": [
+            "ok-9421"
+          ]
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig-rsa-pss=(\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;keyid=\"test-key-rsa-pss\";alg=\"rsa-pss-sha512\"",
+      "expected_signature_base": "\"@method\": POST\n\"@authority\": example.com\n\"@path\": /foo\n\"content-digest\": sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;keyid=\"test-key-rsa-pss\";alg=\"rsa-pss-sha512\"",
+      "signature_b64": "KcYZAm+D/vujp6dAyUtmWXdo2kxcH3iR3kQdQZ/mEnogtSmDXgtPG5j6wahR+EqM9c8rRXtqUJYpiXdGM862Ga4Tw0OnX/Y46FuNWvMnmU0Rtlpmez4SzU9AIcSsJZfz9vKDedg60VkaJg5e6OLHtbVH9hPkkE5JzkVzxor1To9CrfC2qkX8CmBRwz4ibKBPuqYiTIrGKhN8yLKcZ+saPg/UVtJMjf2CZMbHh3lrAOBC2FEAclrSOan4O2FUTHQYmdINc/IBnkj4nGPHS+wqic8DmGiQz2YwPQgbiVkkoRogbsXhdghZnRxgog/Kam7xtqAt+Nv+V1U3RHE+QQJZFg==",
+      "signature_header": "sig-rsa-pss=:KcYZAm+D/vujp6dAyUtmWXdo2kxcH3iR3kQdQZ/mEnogtSmDXgtPG5j6wahR+EqM9c8rRXtqUJYpiXdGM862Ga4Tw0OnX/Y46FuNWvMnmU0Rtlpmez4SzU9AIcSsJZfz9vKDedg60VkaJg5e6OLHtbVH9hPkkE5JzkVzxor1To9CrfC2qkX8CmBRwz4ibKBPuqYiTIrGKhN8yLKcZ+saPg/UVtJMjf2CZMbHh3lrAOBC2FEAclrSOan4O2FUTHQYmdINc/IBnkj4nGPHS+wqic8DmGiQz2YwPQgbiVkkoRogbsXhdghZnRxgog/Kam7xtqAt+Nv+V1U3RHE+QQJZFg==:",
+      "now_unix": 1618884500,
+      "must_fail": false
+    },
+    {
+      "name": "valid_rsa_v1_5_sha256",
+      "label": "sig-rsa-v15",
+      "alg": "rsa-v1_5-sha256",
+      "keyid": "test-key-rsa-v15",
+      "deterministic": true,
+      "encoding": "pkcs1v15",
+      "message": {
+        "is_response": false,
+        "method": "POST",
+        "scheme": "https",
+        "authority": "example.com",
+        "path": "/foo",
+        "query": "param=Value\u0026Pet=dog",
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Length": [
+            "18"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:55 GMT"
+          ],
+          "Example-Dict": [
+            "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+          ],
+          "Example-Multi": [
+            "  foo ",
+            " bar  "
+          ],
+          "Host": [
+            "example.com"
+          ]
+        },
+        "trailers": {
+          "X-Checksum": [
+            "ok-9421"
+          ]
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig-rsa-v15=(\"date\" \"@method\" \"@path\");created=1618884473;keyid=\"test-key-rsa-v15\";alg=\"rsa-v1_5-sha256\"",
+      "expected_signature_base": "\"date\": Tue, 20 Apr 2021 02:07:55 GMT\n\"@method\": POST\n\"@path\": /foo\n\"@signature-params\": (\"date\" \"@method\" \"@path\");created=1618884473;keyid=\"test-key-rsa-v15\";alg=\"rsa-v1_5-sha256\"",
+      "signature_b64": "lm4HkQFG+WybIMqZzVMdM+Dx4V5+KjZhqsjtf7xQ+5qtTMT2ymrq6mXV23brxeRQATaIgB9gvxKv1jNP3IJ8JWP6Rd28gOZHuS5Zvy/QstQgx95SfFOzgzwcvYwtGA/04pYxWem56gVCNgObiC31jEZ4c9d3RxVvmEw3x1U3URIHdmjqfftINnrNo5rOJ0pj3qTNymV8a0nFd0wrUlFE9Y3jm6MrdSTqB1AAKZNXa+0rEdbzCXqgozJcdqlqY7T8ne6KQ2MgkUW6nk9NtE8wxqOC+4pQPwObZwuRkA20Kkp5Q5BykS09AVLmyzngQGUScYMC5HpYmnt++ryhwjxdxg==",
+      "signature_header": "sig-rsa-v15=:lm4HkQFG+WybIMqZzVMdM+Dx4V5+KjZhqsjtf7xQ+5qtTMT2ymrq6mXV23brxeRQATaIgB9gvxKv1jNP3IJ8JWP6Rd28gOZHuS5Zvy/QstQgx95SfFOzgzwcvYwtGA/04pYxWem56gVCNgObiC31jEZ4c9d3RxVvmEw3x1U3URIHdmjqfftINnrNo5rOJ0pj3qTNymV8a0nFd0wrUlFE9Y3jm6MrdSTqB1AAKZNXa+0rEdbzCXqgozJcdqlqY7T8ne6KQ2MgkUW6nk9NtE8wxqOC+4pQPwObZwuRkA20Kkp5Q5BykS09AVLmyzngQGUScYMC5HpYmnt++ryhwjxdxg==:",
+      "now_unix": 1618884500,
+      "must_fail": false
+    },
+    {
+      "name": "negative_tampered_ed25519_sig",
+      "label": "sig1",
+      "alg": "ed25519",
+      "keyid": "test-key-ed25519",
+      "deterministic": true,
+      "encoding": "raw-64",
+      "message": {
+        "is_response": false,
+        "method": "POST",
+        "scheme": "https",
+        "authority": "example.com",
+        "path": "/foo",
+        "query": "param=Value\u0026Pet=dog",
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Length": [
+            "18"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:55 GMT"
+          ],
+          "Example-Dict": [
+            "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+          ],
+          "Example-Multi": [
+            "  foo ",
+            " bar  "
+          ],
+          "Host": [
+            "example.com"
+          ]
+        },
+        "trailers": {
+          "X-Checksum": [
+            "ok-9421"
+          ]
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig1=(\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;keyid=\"test-key-ed25519\"",
+      "expected_signature_base": "\"@method\": POST\n\"@authority\": example.com\n\"@path\": /foo\n\"content-digest\": sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;keyid=\"test-key-ed25519\"",
+      "signature_b64": "f+rC0RmMarjSnkGFYLQqmnWtr8yK/0FdkOgMw4qsYTokfCWvAm2OoLXvIOoVdVCVzxmguXHLm56dXZYRqKCD+A==",
+      "signature_header": "sig1=:f+rC0RmMarjSnkGFYLQqmnWtr8yK/0FdkOgMw4qsYTokfCWvAm2OoLXvIOoVdVCVzxmguXHLm56dXZYRqKCD+A==:",
+      "now_unix": 1618884500,
+      "must_fail": true,
+      "failure_reason": "1-byte tampered Ed25519 signature must fail verification"
+    },
+    {
+      "name": "negative_ecdsa_p256_asn1_der_rejected",
+      "label": "sig-p256",
+      "alg": "ecdsa-p256-sha256",
+      "keyid": "test-key-ecc-p256",
+      "deterministic": false,
+      "encoding": "asn1-der-invalid-for-rfc9421",
+      "message": {
+        "is_response": false,
+        "method": "POST",
+        "scheme": "https",
+        "authority": "example.com",
+        "path": "/foo",
+        "query": "param=Value\u0026Pet=dog",
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Length": [
+            "18"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:55 GMT"
+          ],
+          "Example-Dict": [
+            "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+          ],
+          "Example-Multi": [
+            "  foo ",
+            " bar  "
+          ],
+          "Host": [
+            "example.com"
+          ]
+        },
+        "trailers": {
+          "X-Checksum": [
+            "ok-9421"
+          ]
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig-p256=(\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;expires=1618888073;keyid=\"test-key-ecc-p256\";alg=\"ecdsa-p256-sha256\"",
+      "expected_signature_base": "\"@method\": POST\n\"@authority\": example.com\n\"@path\": /foo\n\"content-digest\": sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;expires=1618888073;keyid=\"test-key-ecc-p256\";alg=\"ecdsa-p256-sha256\"",
+      "signature_b64": "MEUCICqob6vFYAc/YdR+eN7cVqCuRUr74bohKrpIK0pURTqTAiEAxQGaJy+kHqj4lEhOq1o5VFOsfNnToP1HxhLzhFV51Fs=",
+      "signature_header": "sig-p256=:MEUCICqob6vFYAc/YdR+eN7cVqCuRUr74bohKrpIK0pURTqTAiEAxQGaJy+kHqj4lEhOq1o5VFOsfNnToP1HxhLzhFV51Fs=:",
+      "now_unix": 1618885000,
+      "must_fail": true,
+      "failure_reason": "RFC 9421 requires IEEE P1363 64-byte r||s, NOT ASN.1 DER"
+    },
+    {
+      "name": "negative_expired_signature",
+      "label": "sig-p256",
+      "alg": "ecdsa-p256-sha256",
+      "keyid": "test-key-ecc-p256",
+      "deterministic": false,
+      "encoding": "ieee-p1363-64",
+      "message": {
+        "is_response": false,
+        "method": "POST",
+        "scheme": "https",
+        "authority": "example.com",
+        "path": "/foo",
+        "query": "param=Value\u0026Pet=dog",
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Length": [
+            "18"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:55 GMT"
+          ],
+          "Example-Dict": [
+            "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+          ],
+          "Example-Multi": [
+            "  foo ",
+            " bar  "
+          ],
+          "Host": [
+            "example.com"
+          ]
+        },
+        "trailers": {
+          "X-Checksum": [
+            "ok-9421"
+          ]
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig-p256=(\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;expires=1618888073;keyid=\"test-key-ecc-p256\";alg=\"ecdsa-p256-sha256\"",
+      "expected_signature_base": "\"@method\": POST\n\"@authority\": example.com\n\"@path\": /foo\n\"content-digest\": sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;expires=1618888073;keyid=\"test-key-ecc-p256\";alg=\"ecdsa-p256-sha256\"",
+      "signature_b64": "+lYt1wJ2msxA+4IH3gU4D8dgzhuqvwKFnRD+2PCDQIenQMckbbmcccsCz71SFAD8Z4OB/Sw+MhUKNv5meytLAA==",
+      "signature_header": "sig-p256=:+lYt1wJ2msxA+4IH3gU4D8dgzhuqvwKFnRD+2PCDQIenQMckbbmcccsCz71SFAD8Z4OB/Sw+MhUKNv5meytLAA==:",
+      "now_unix": 1618899999,
+      "must_fail": true,
+      "failure_reason": "signature expires timestamp \u003c now must fail verification"
+    },
+    {
+      "name": "negative_alg_key_confusion",
+      "label": "sig1",
+      "alg": "hmac-sha256",
+      "keyid": "test-key-ed25519",
+      "deterministic": true,
+      "encoding": "raw-64",
+      "message": {
+        "is_response": false,
+        "method": "POST",
+        "scheme": "https",
+        "authority": "example.com",
+        "path": "/foo",
+        "query": "param=Value\u0026Pet=dog",
+        "headers": {
+          "Content-Digest": [
+            "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:"
+          ],
+          "Content-Length": [
+            "18"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Date": [
+            "Tue, 20 Apr 2021 02:07:55 GMT"
+          ],
+          "Example-Dict": [
+            "a=1,    b=2;x=1;y=2,   c=(a   b   c)"
+          ],
+          "Example-Multi": [
+            "  foo ",
+            " bar  "
+          ],
+          "Host": [
+            "example.com"
+          ]
+        },
+        "trailers": {
+          "X-Checksum": [
+            "ok-9421"
+          ]
+        },
+        "body": "{\"hello\": \"world\"}"
+      },
+      "signature_input_header": "sig1=(\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;keyid=\"test-key-ed25519\";alg=\"hmac-sha256\"",
+      "expected_signature_base": "\"@method\": POST\n\"@authority\": example.com\n\"@path\": /foo\n\"content-digest\": sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;keyid=\"test-key-ed25519\"",
+      "signature_b64": "f+rC0RmMarjSnkGFYLQqmnWtr8yK/0FdkOgMw4qsYTokfCWvAm2OoLXvIOoVdVCVzxmguXHLm56dXZYRqKCDBw==",
+      "signature_header": "sig1=:f+rC0RmMarjSnkGFYLQqmnWtr8yK/0FdkOgMw4qsYTokfCWvAm2OoLXvIOoVdVCVzxmguXHLm56dXZYRqKCDBw==:",
+      "now_unix": 1618884500,
+      "must_fail": true,
+      "failure_reason": "algorithm confusion (hmac-sha256 claimed for ed25519 key) must fail"
+    }
+  ],
+  "accept_signature_vectors": [
+    {
+      "name": "basic_accept_signature",
+      "header_value": "sig1=(\"@method\" \"@authority\" \"content-digest\");created;keyid=\"test-key-ed25519\";alg=\"ed25519\";tag=\"bot-auth-v1\"",
+      "expected_labels": [
+        "sig1"
+      ],
+      "expected_components": [
+        "@method",
+        "@authority",
+        "content-digest"
+      ],
+      "expected_alg": "ed25519",
+      "expected_keyid": "test-key-ed25519",
+      "expected_tag": "bot-auth-v1",
+      "must_fail": false
+    },
+    {
+      "name": "multi_challenge_accept_signature",
+      "header_value": "sig1=(\"@method\" \"@path\");created;alg=\"ed25519\", sig2=(\"@method\" \"@authority\" \"content-digest\");created;nonce;alg=\"ecdsa-p256-sha256\"",
+      "expected_labels": [
+        "sig1",
+        "sig2"
+      ],
+      "expected_components": [
+        "@method",
+        "@path"
+      ],
+      "expected_alg": "ed25519",
+      "must_fail": false
+    },
+    {
+      "name": "negative_accept_sig_non_inner_list",
+      "header_value": "sig1=\"@method\"",
+      "must_fail": true,
+      "failure_reason": "Accept-Signature member must be an SFV inner list"
+    },
+    {
+      "name": "negative_accept_sig_cve_type_confusion",
+      "header_value": "sig1=(\"@method\");alg=123",
+      "must_fail": true,
+      "failure_reason": "alg parameter must be SFV string, not integer"
+    }
+  ]
+}

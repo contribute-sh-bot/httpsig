@@ -1,0 +1,5 @@
+{
+  "command": ["./httpsig"],
+  "cases_dir": "tests/cases",
+  "timeout_seconds": 10
+}

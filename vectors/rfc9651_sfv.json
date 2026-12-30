@@ -1,0 +1,390 @@
+{
+  "rfc": "RFC 9651",
+  "title": "Structured Field Values for HTTP — Conformance & CVE-2026-73859 Security Vectors",
+  "item_vectors": [
+    {
+      "name": "int_zero",
+      "input": "0",
+      "expected_type": "integer",
+      "expected_value": 0,
+      "canonical": "0",
+      "must_fail": false
+    },
+    {
+      "name": "int_positive",
+      "input": "42",
+      "expected_type": "integer",
+      "expected_value": 42,
+      "canonical": "42",
+      "must_fail": false
+    },
+    {
+      "name": "int_negative",
+      "input": "-42",
+      "expected_type": "integer",
+      "expected_value": -42,
+      "canonical": "-42",
+      "must_fail": false
+    },
+    {
+      "name": "int_max_15_digits",
+      "input": "999999999999999",
+      "expected_type": "integer",
+      "expected_value": 999999999999999,
+      "canonical": "999999999999999",
+      "must_fail": false
+    },
+    {
+      "name": "int_min_15_digits",
+      "input": "-999999999999999",
+      "expected_type": "integer",
+      "expected_value": -999999999999999,
+      "canonical": "-999999999999999",
+      "must_fail": false
+    },
+    {
+      "name": "int_overflow_16_digits",
+      "input": "1000000000000000",
+      "must_fail": true,
+      "error_class": "range"
+    },
+    {
+      "name": "decimal_basic",
+      "input": "1.23",
+      "expected_type": "decimal",
+      "expected_value": 1.23,
+      "canonical": "1.23",
+      "must_fail": false
+    },
+    {
+      "name": "decimal_negative",
+      "input": "-4.5",
+      "expected_type": "decimal",
+      "expected_value": -4.5,
+      "canonical": "-4.5",
+      "must_fail": false
+    },
+    {
+      "name": "decimal_trailing_zero_canonical",
+      "input": "1.500",
+      "expected_type": "decimal",
+      "expected_value": 1.5,
+      "canonical": "1.5",
+      "must_fail": false
+    },
+    {
+      "name": "decimal_zero_canonical",
+      "input": "0.00",
+      "expected_type": "decimal",
+      "expected_value": 0.0,
+      "canonical": "0.0",
+      "must_fail": false
+    },
+    {
+      "name": "decimal_too_many_frac_digits",
+      "input": "1.2345",
+      "must_fail": true,
+      "error_class": "syntax"
+    },
+    {
+      "name": "decimal_too_many_int_digits",
+      "input": "1234567890123.1",
+      "must_fail": true,
+      "error_class": "range"
+    },
+    {
+      "name": "string_basic",
+      "input": "\"hello world\"",
+      "expected_type": "string",
+      "expected_value": "hello world",
+      "canonical": "\"hello world\"",
+      "must_fail": false
+    },
+    {
+      "name": "string_escaped_quote_and_backslash",
+      "input": "\"a\\\\b\\\"c\"",
+      "expected_type": "string",
+      "expected_value": "a\\b\"c",
+      "canonical": "\"a\\\\b\\\"c\"",
+      "must_fail": false
+    },
+    {
+      "name": "string_unclosed",
+      "input": "\"unterminated",
+      "must_fail": true,
+      "error_class": "syntax"
+    },
+    {
+      "name": "string_control_char_rejected",
+      "input": "\"bad\u0007bell\"",
+      "must_fail": true,
+      "error_class": "syntax"
+    },
+    {
+      "name": "string_invalid_escape",
+      "input": "\"bad\\n\"",
+      "must_fail": true,
+      "error_class": "syntax"
+    },
+    {
+      "name": "token_basic",
+      "input": "foo123/bar_baz:qux",
+      "expected_type": "token",
+      "expected_value": "foo123/bar_baz:qux",
+      "canonical": "foo123/bar_baz:qux",
+      "must_fail": false
+    },
+    {
+      "name": "token_leading_star",
+      "input": "*wildcard",
+      "expected_type": "token",
+      "expected_value": "*wildcard",
+      "canonical": "*wildcard",
+      "must_fail": false
+    },
+    {
+      "name": "byteseq_rfc9651_example",
+      "input": ":cHJldGVuZCB0aGlzIGlzIGJpbmFyeSBjb250ZW50Lg==:",
+      "expected_type": "bytesequence",
+      "expected_value_b64": "cHJldGVuZCB0aGlzIGlzIGJpbmFyeSBjb250ZW50Lg==",
+      "canonical": ":cHJldGVuZCB0aGlzIGlzIGJpbmFyeSBjb250ZW50Lg==:",
+      "must_fail": false
+    },
+    {
+      "name": "byteseq_empty",
+      "input": "::",
+      "expected_type": "bytesequence",
+      "expected_value_b64": "",
+      "canonical": "::",
+      "must_fail": false
+    },
+    {
+      "name": "byteseq_invalid_base64",
+      "input": ":not!valid!b64:",
+      "must_fail": true,
+      "error_class": "syntax"
+    },
+    {
+      "name": "byteseq_unclosed",
+      "input": ":cHJldGVuZA==",
+      "must_fail": true,
+      "error_class": "syntax"
+    },
+    {
+      "name": "bool_true",
+      "input": "?1",
+      "expected_type": "boolean",
+      "expected_value": true,
+      "canonical": "?1",
+      "must_fail": false
+    },
+    {
+      "name": "bool_false",
+      "input": "?0",
+      "expected_type": "boolean",
+      "expected_value": false,
+      "canonical": "?0",
+      "must_fail": false
+    },
+    {
+      "name": "bool_invalid_digit",
+      "input": "?2",
+      "must_fail": true,
+      "error_class": "syntax"
+    },
+    {
+      "name": "item_with_params_and_implicit_true",
+      "input": "\"@method\";req;sf=?1;key=\"a\";created=1618884473",
+      "expected_type": "string",
+      "expected_value": "@method",
+      "expected_params": {
+        "req": true,
+        "sf": true,
+        "key": "a",
+        "created": 1618884473
+      },
+      "canonical": "\"@method\";req;sf;key=\"a\";created=1618884473",
+      "must_fail": false
+    },
+    {
+      "name": "item_param_duplicate_last_wins",
+      "input": "foo;a=1;b=2;a=3",
+      "expected_type": "token",
+      "expected_value": "foo",
+      "expected_params": {
+        "a": 3,
+        "b": 2
+      },
+      "canonical": "foo;b=2;a=3",
+      "must_fail": false
+    },
+    {
+      "name": "item_param_uppercase_key_rejected",
+      "input": "foo;BadKey=1",
+      "must_fail": true,
+      "error_class": "syntax"
+    }
+  ],
+  "list_vectors": [
+    {
+      "name": "list_tokens",
+      "input": "sugar,   tea,   rum",
+      "canonical": "sugar, tea, rum",
+      "must_fail": false
+    },
+    {
+      "name": "list_with_inner_list_and_params",
+      "input": "(\"foo\" \"bar\");lvl=1, (\"baz\" \"bat\");lvl=2;strict",
+      "canonical": "(\"foo\" \"bar\");lvl=1, (\"baz\" \"bat\");lvl=2;strict",
+      "must_fail": false
+    },
+    {
+      "name": "list_empty_inner_list",
+      "input": "();empty",
+      "canonical": "();empty",
+      "must_fail": false
+    },
+    {
+      "name": "list_trailing_comma_rejected",
+      "input": "a, b,",
+      "must_fail": true,
+      "error_class": "syntax"
+    },
+    {
+      "name": "list_unclosed_inner_list",
+      "input": "(\"a\" \"b\"",
+      "must_fail": true,
+      "error_class": "syntax"
+    }
+  ],
+  "dictionary_vectors": [
+    {
+      "name": "dict_basic_and_implicit_true",
+      "input": "a=?0, b, c;foo=bar",
+      "canonical": "a=?0, b, c;foo=bar",
+      "must_fail": false
+    },
+    {
+      "name": "dict_signature_input_canonical",
+      "input": "sig1=(\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;keyid=\"test-key-ed25519\"",
+      "canonical": "sig1=(\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1618884473;keyid=\"test-key-ed25519\"",
+      "must_fail": false
+    },
+    {
+      "name": "dict_duplicate_key_last_wins",
+      "input": "a=1, b=2, a=3",
+      "canonical": "b=2, a=3",
+      "must_fail": false
+    },
+    {
+      "name": "dict_uppercase_key_rejected",
+      "input": "Sig1=1",
+      "must_fail": true,
+      "error_class": "syntax"
+    },
+    {
+      "name": "dict_trailing_comma_rejected",
+      "input": "a=1, b=2,",
+      "must_fail": true,
+      "error_class": "syntax"
+    }
+  ],
+  "type_confusion_security_vectors": [
+    {
+      "name": "cve_2026_73859_sf_param_string_not_bool",
+      "reference": "CVE-2026-73859",
+      "header_kind": "dictionary",
+      "input": "sig1=(\"@method\";sf=\"true\");created=1618884473",
+      "expected_sfv_parse_ok": true,
+      "expected_typed_check_fail": true,
+      "target_param": "sf",
+      "expected_param_type": "boolean",
+      "actual_param_type": "string",
+      "note": "Must return ErrTypeMismatch on GetBool('sf'), NEVER panic with interface conversion error"
+    },
+    {
+      "name": "cve_2026_73859_bs_param_int_not_bool",
+      "reference": "CVE-2026-73859",
+      "header_kind": "dictionary",
+      "input": "sig1=(\"example-header\";bs=1);created=1618884473",
+      "expected_sfv_parse_ok": true,
+      "expected_typed_check_fail": true,
+      "target_param": "bs",
+      "expected_param_type": "boolean",
+      "actual_param_type": "integer",
+      "note": "Must return ErrTypeMismatch on GetBool('bs'), NEVER panic"
+    },
+    {
+      "name": "cve_2026_73859_created_param_string_not_int",
+      "reference": "CVE-2026-73859",
+      "header_kind": "dictionary",
+      "input": "sig1=(\"@method\");created=\"1618884473\"",
+      "expected_sfv_parse_ok": true,
+      "expected_typed_check_fail": true,
+      "target_param": "created",
+      "expected_param_type": "integer",
+      "actual_param_type": "string",
+      "note": "Must return ErrTypeMismatch on GetInt('created'), NEVER panic"
+    },
+    {
+      "name": "cve_2026_73859_key_param_bool_not_string",
+      "reference": "CVE-2026-73859",
+      "header_kind": "dictionary",
+      "input": "sig1=(\"example-dict\";key=?1);created=1618884473",
+      "expected_sfv_parse_ok": true,
+      "expected_typed_check_fail": true,
+      "target_param": "key",
+      "expected_param_type": "string",
+      "actual_param_type": "boolean",
+      "note": "Must return ErrTypeMismatch on GetString('key'), NEVER panic"
+    },
+    {
+      "name": "cve_2026_73859_keyid_param_bytes_not_string",
+      "reference": "CVE-2026-73859",
+      "header_kind": "dictionary",
+      "input": "sig1=(\"@method\");keyid=:Ynl0ZXM=:",
+      "expected_sfv_parse_ok": true,
+      "expected_typed_check_fail": true,
+      "target_param": "keyid",
+      "expected_param_type": "string",
+      "actual_param_type": "bytesequence",
+      "note": "Must return ErrTypeMismatch on GetString('keyid'), NEVER panic"
+    },
+    {
+      "name": "cve_2026_73859_sig_input_item_not_inner_list",
+      "reference": "CVE-2026-73859",
+      "header_kind": "dictionary",
+      "input": "sig1=\"not-an-inner-list\"",
+      "expected_sfv_parse_ok": true,
+      "expected_typed_check_fail": true,
+      "target_param": "sig1",
+      "expected_param_type": "innerlist",
+      "actual_param_type": "string",
+      "note": "Signature-Input dictionary member must be InnerList; item must return ErrTypeMismatch"
+    },
+    {
+      "name": "cve_2026_73859_component_id_int_not_string",
+      "reference": "CVE-2026-73859",
+      "header_kind": "dictionary",
+      "input": "sig1=(123 \"@method\");created=1618884473",
+      "expected_sfv_parse_ok": true,
+      "expected_typed_check_fail": true,
+      "target_param": "component_0",
+      "expected_param_type": "string",
+      "actual_param_type": "integer",
+      "note": "Component identifiers in Signature-Input must be SFV strings; integer must return ErrTypeMismatch"
+    },
+    {
+      "name": "cve_2026_73859_req_param_token_not_bool",
+      "reference": "CVE-2026-73859",
+      "header_kind": "dictionary",
+      "input": "sig1=(\"@method\";req=yes);created=1618884473",
+      "expected_sfv_parse_ok": true,
+      "expected_typed_check_fail": true,
+      "target_param": "req",
+      "expected_param_type": "boolean",
+      "actual_param_type": "token",
+      "note": "Must return ErrTypeMismatch on GetBool('req'), NEVER panic"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "rfc": "RFC 9530",
+  "title": "Digest Fields (Content-Digest, Repr-Digest, Want-Content-Digest, Want-Repr-Digest)",
+  "digest_vectors": [
+    {
+      "name": "empty_body_sha256",
+      "header_name": "Content-Digest",
+      "body": "",
+      "algorithms": [
+        "sha-256"
+      ],
+      "expected_header": "sha-256=:47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=:",
+      "expected_sha256_b64": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
+      "must_fail_verify": false
+    },
+    {
+      "name": "empty_body_sha512",
+      "header_name": "Repr-Digest",
+      "body": "",
+      "algorithms": [
+        "sha-512"
+      ],
+      "expected_header": "sha-512=:z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg==:",
+      "expected_sha512_b64": "z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg==",
+      "must_fail_verify": false
+    },
+    {
+      "name": "rfc9530_json_hello_world_sha256",
+      "header_name": "Content-Digest",
+      "body": "{\"hello\": \"world\"}",
+      "algorithms": [
+        "sha-256"
+      ],
+      "expected_header": "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:",
+      "expected_sha256_b64": "X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=",
+      "must_fail_verify": false
+    },
+    {
+      "name": "rfc9530_json_hello_world_sha512",
+      "header_name": "Content-Digest",
+      "body": "{\"hello\": \"world\"}",
+      "algorithms": [
+        "sha-512"
+      ],
+      "expected_header": "sha-512=:WZDPaVn/7XgHaAy8pmojAkGWoRx2UFChF41A2svX+TaPm+AbwAgBWnrIiYllu7BNNyealdVLvRwEmTHWXvJwew==:",
+      "expected_sha512_b64": "WZDPaVn/7XgHaAy8pmojAkGWoRx2UFChF41A2svX+TaPm+AbwAgBWnrIiYllu7BNNyealdVLvRwEmTHWXvJwew==",
+      "must_fail_verify": false
+    },
+    {
+      "name": "rfc9530_json_multi_algorithm",
+      "header_name": "Repr-Digest",
+      "body": "{\"hello\": \"world\"}",
+      "algorithms": [
+        "sha-256",
+        "sha-512"
+      ],
+      "expected_header": "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:, sha-512=:WZDPaVn/7XgHaAy8pmojAkGWoRx2UFChF41A2svX+TaPm+AbwAgBWnrIiYllu7BNNyealdVLvRwEmTHWXvJwew==:",
+      "expected_sha256_b64": "X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=",
+      "expected_sha512_b64": "WZDPaVn/7XgHaAy8pmojAkGWoRx2UFChF41A2svX+TaPm+AbwAgBWnrIiYllu7BNNyealdVLvRwEmTHWXvJwew==",
+      "must_fail_verify": false
+    },
+    {
+      "name": "plain_text_hello_world",
+      "header_name": "Content-Digest",
+      "body": "hello world",
+      "algorithms": [
+        "sha-256",
+        "sha-512"
+      ],
+      "expected_header": "sha-256=:uU0nuZNNPgilLlLX2n2r+sSE7+N6U4DukIj3rOLvzek=:, sha-512=:MJ7MSJwS1utMxA9QyQLytNDtd+5RGnx6m808qG1M2G+YndNbxf9JlnDaNCVbRbDP2DDoH2Bdz33FVC6TrpzXbw==:",
+      "expected_sha256_b64": "uU0nuZNNPgilLlLX2n2r+sSE7+N6U4DukIj3rOLvzek=",
+      "expected_sha512_b64": "MJ7MSJwS1utMxA9QyQLytNDtd+5RGnx6m808qG1M2G+YndNbxf9JlnDaNCVbRbDP2DDoH2Bdz33FVC6TrpzXbw==",
+      "must_fail_verify": false
+    },
+    {
+      "name": "binary_payload_both_algs",
+      "header_name": "Content-Digest",
+      "body": "",
+      "body_b64": "AAEC/v8QIDA=",
+      "algorithms": [
+        "sha-256",
+        "sha-512"
+      ],
+      "expected_header": "sha-256=:r539ACoTVZEcoVavlytMaomLE3W6ho3KwDqrzADNdpQ=:, sha-512=:PEWgP3V+jcLr4axOEVIO1BeiytktG6EsUEZnCFgjwIZsl1/e8TciKWoiDoMrVoZbJ8wYrO2uLXfe1EPbP6ax7A==:",
+      "expected_sha256_b64": "r539ACoTVZEcoVavlytMaomLE3W6ho3KwDqrzADNdpQ=",
+      "expected_sha512_b64": "PEWgP3V+jcLr4axOEVIO1BeiytktG6EsUEZnCFgjwIZsl1/e8TciKWoiDoMrVoZbJ8wYrO2uLXfe1EPbP6ax7A==",
+      "must_fail_verify": false
+    },
+    {
+      "name": "negative_tampered_sha256_digest",
+      "header_name": "Content-Digest",
+      "body": "{\"hello\": \"world\"}",
+      "algorithms": [
+        "sha-256"
+      ],
+      "expected_header": "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:",
+      "tampered_header": "sha-256=:Y48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:",
+      "must_fail_verify": true,
+      "failure_reason": "digest mismatch on tampered hash"
+    },
+    {
+      "name": "negative_non_bytesequence_value",
+      "header_name": "Content-Digest",
+      "body": "{\"hello\": \"world\"}",
+      "algorithms": [
+        "sha-256"
+      ],
+      "expected_header": "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:",
+      "tampered_header": "sha-256=\"X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=\"",
+      "must_fail_verify": true,
+      "failure_reason": "RFC 9530 digest value must be SFV byte sequence, not string"
+    },
+    {
+      "name": "negative_unsupported_alg_only",
+      "header_name": "Content-Digest",
+      "body": "{\"hello\": \"world\"}",
+      "algorithms": [
+        "md5"
+      ],
+      "expected_header": "",
+      "tampered_header": "md5=:1B2M2Y8AsgTpgAmY7PhCfg==:",
+      "must_fail_verify": true,
+      "failure_reason": "no supported digest algorithm present"
+    }
+  ],
+  "want_digest_vectors": [
+    {
+      "name": "prefer_sha256_higher_weight",
+      "header_name": "Want-Content-Digest",
+      "header_value": "sha-512=3, sha-256=10",
+      "supported": [
+        "sha-256",
+        "sha-512"
+      ],
+      "expected_alg": "sha-256",
+      "must_fail": false
+    },
+    {
+      "name": "prefer_sha512_higher_weight",
+      "header_name": "Want-Repr-Digest",
+      "header_value": "sha-512=10, sha-256=3",
+      "supported": [
+        "sha-256",
+        "sha-512"
+      ],
+      "expected_alg": "sha-512",
+      "must_fail": false
+    },
+    {
+      "name": "skip_unsupported_select_sha256",
+      "header_name": "Want-Content-Digest",
+      "header_value": "md5=10, sha-256=5",
+      "supported": [
+        "sha-256",
+        "sha-512"
+      ],
+      "expected_alg": "sha-256",
+      "must_fail": false
+    },
+    {
+      "name": "tie_break_by_server_order",
+      "header_name": "Want-Content-Digest",
+      "header_value": "sha-512=7, sha-256=7",
+      "supported": [
+        "sha-256",
+        "sha-512"
+      ],
+      "expected_alg": "sha-256",
+      "must_fail": false
+    },
+    {
+      "name": "all_zero_weights_rejected",
+      "header_name": "Want-Content-Digest",
+      "header_value": "sha-256=0, sha-512=0",
+      "supported": [
+        "sha-256",
+        "sha-512"
+      ],
+      "must_fail": true,
+      "failure_reason": "no acceptable algorithm with weight \u003e 0"
+    },
+    {
+      "name": "weight_above_10_rejected",
+      "header_name": "Want-Content-Digest",
+      "header_value": "sha-256=11",
+      "supported": [
+        "sha-256",
+        "sha-512"
+      ],
+      "must_fail": true,
+      "failure_reason": "preference weight exceeds RFC 9530 max 10"
+    },
+    {
+      "name": "negative_weight_rejected",
+      "header_name": "Want-Content-Digest",
+      "header_value": "sha-256=-1",
+      "supported": [
+        "sha-256",
+        "sha-512"
+      ],
+      "must_fail": true,
+      "failure_reason": "preference weight below RFC 9530 min 0"
+    },
+    {
+      "name": "type_confusion_string_weight_rejected",
+      "header_name": "Want-Content-Digest",
+      "header_value": "sha-256=\"high\"",
+      "supported": [
+        "sha-256",
+        "sha-512"
+      ],
+      "must_fail": true,
+      "failure_reason": "CVE-2026-73859 style non-integer preference must return ErrTypeMismatch"
+    }
+  ]
+}
